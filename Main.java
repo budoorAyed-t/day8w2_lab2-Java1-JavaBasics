@@ -61,9 +61,9 @@ public class Main {
         //4. Create a method to reverse an array of integers. Implement the method without creating a new
         //array.
         System.out.println("Reverse an array");
-        int[] intArr3 = {5, 4, 3, 2, 1};
+        int[] intArr3 = {6, 5, 4, 3, 2, 1};
         System.out.println("Original array: " + Arrays.toString(intArr3));
-        intArr3 = revIntArr(intArr3);
+        revIntArr(intArr3);
         System.out.println("Array after reverse: " + Arrays.toString(intArr3));
         System.out.println("--------------------------------------------------");
 
@@ -104,7 +104,7 @@ public class Main {
                     }
                     break;
                 case 4:
-                    Collections.sort(intLst);
+                    sortIntArrayList(intLst);
                     System.out.println("Array after sort: " + intLst);
                     break;
                 case 5:
@@ -123,13 +123,10 @@ public class Main {
         int maxRng = input.nextInt();
         System.out.print("Enter the number of random numbers to generate: ");
         int ran = input.nextInt();
-        Random r = new Random();
-        int ranNum = r.nextInt(maxRng - minRng + 1) + minRng;
-        System.out.print(ranNum);
+        System.out.print(randomNumInRng(minRng, maxRng));
         for (int i=0; i <= ran - 1 ; i++){
             System.out.print(" - ");
-            ranNum = r.nextInt(maxRng - minRng + 1) + minRng;
-            System.out.print(ranNum);
+            System.out.print(randomNumInRng(minRng, maxRng));
         }
         System.out.println("\n--------------------------------------------------");
 
@@ -153,21 +150,25 @@ public class Main {
         System.out.print("Enter the number of Fibonacci terms to generate: ");
         int termsNum = input.nextInt();
         System.out.println("Fibonacci sequence with" + termsNum + " terms: ");
-        int sum1 = 0;
-        int sum2 = 1;
-        for (int i = 0; i < termsNum; i++){
-            if (i % 2 == 0){
-                System.out.print(sum1 + " ");
-                sum1 = sum1 + sum2;
-            }
-            else {
-                System.out.print(sum2 + " ");
-                sum2 = sum1 + sum2;
-            }
-        }
+        FibonacciSequenceUpToNum(termsNum);
         System.out.println("\n--------------------------------------------------");
 
     }
+
+    static void sortIntArrayList(ArrayList<Integer> arr) {
+        for (int i=0; i <= arr.size() - 1; i++){
+            int smallest = arr.get(i);
+            for (int j=i+1; j <= arr.size() - 1; j++){
+                if (arr.get(j) < arr.get(i)){
+                    int temp = arr.get(i);
+                    arr.set(i, arr.get(j));
+                    arr.set(j, temp);
+                }
+            }
+
+        }
+    }
+
     static ArrayList<String> longWords(String[] arr){
         ArrayList<String> longWords = new ArrayList<>();
         int longLen = arr[0].length();
@@ -197,14 +198,14 @@ public class Main {
         }
         return arrLst;
     }
-    static int[] revIntArr (int[] arr){
-        int[] newArr = new int[arr.length];
-        int j = 0;
-        for (int i=arr.length -1; i >= 0; i--){
-            newArr[j] = arr[i];
-            j++;
+    static void revIntArr (int[] arr){
+        int j = arr.length - 1;
+        for (int i=0; i <= j; i++){
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            j--;
         }
-        return newArr;
     }
     static boolean searchIntArrLst(ArrayList<Integer> arr, int y){
         for (int x: arr){
@@ -273,6 +274,23 @@ public class Main {
         }
         return lowCnt > 0 && uppCnt > 0 ? 3 : 0;
     }
-
+    static int randomNumInRng(int minRng, int maxRng){
+        Random r = new Random();
+        return r.nextInt(maxRng - minRng + 1) + minRng;
+    }
+    static void FibonacciSequenceUpToNum(int y) {
+        int sum1 = 0;
+        int sum2 = 1;
+        for (int i = 0; i < y; i++){
+            if (i % 2 == 0){
+                System.out.print(sum1 + " ");
+                sum1 = sum1 + sum2;
+            }
+            else {
+                System.out.print(sum2 + " ");
+                sum2 = sum1 + sum2;
+            }
+        }
+    }
 
 }
